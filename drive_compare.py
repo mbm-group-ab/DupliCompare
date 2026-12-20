@@ -851,8 +851,8 @@ class AiWindow(tk.Toplevel):
         top = ttk.Frame(self)
         top.pack(fill="x", padx=10, pady=(10, 4))
         ttk.Label(top, text=tr("ai_language")).pack(side=side())
-        self.lang = tk.StringVar(value=list(ai_assist.LANGUAGES)[
-            {"en": 0, "sv": 1, "fa": 2}.get(parent.lang, 0)])
+        name = LANGUAGES.get(parent.lang, "English")
+        self.lang = tk.StringVar(value=name if name in ai_assist.LANGUAGES else "English")
         ttk.Combobox(top, textvariable=self.lang, values=list(ai_assist.LANGUAGES),
                      state="readonly", width=12).pack(side=side(), padx=6)
         self.redact = tk.BooleanVar(value=False)

@@ -1,6 +1,6 @@
 # DupliCompare (folder drive-compare-tool, repo mbm-group-ab/DupliCompare): rules for agents
 
-Free, public, cross-platform Tkinter app (EN/SV/FA, version in Help > About): compares two folders (quick:
+Free, public, cross-platform Tkinter app (6 languages: EN/FA/SV/HI/ZH/AR, version in Help > About): compares two folders (quick:
 names and sizes; verified: also contents) into an HTML/CSV report, and finds duplicate files across folders,
 with quarantine / delete / move / rename per copy. Read `README.md` first (usage, speed notes, AI part).
 
@@ -12,7 +12,7 @@ Rules for every project: the root `AGENTS.md` one folder up (cloud sessions: `AG
   error/coverage report, hardlink collapse, cancel. No Tk.
 - `file_actions.py`: quarantine (default), permanent delete, verified move, basename-only rename, restore,
   journal `~/.duplicompare/journal.jsonl`.
-- `dc_i18n.py`: every UI and report text in EN/SV/FA; `tests/test_i18n.py` fails on a missing key/placeholder.
+- `dc_i18n.py`: every UI and report text in EN/SV/FA, HI/ZH/AR in `dc_i18n_ai.py`; `tests/test_i18n.py` fails on a missing key/placeholder.
 - `report_writer.py`: the report folder (`index.html` + `data/` + formula-safe `.csv` + `report.json`, the shared
   storage report envelope `mbm.storage.report/1`, built by `report_envelope()` in `drive_compare.py` from
   `ScanReport.coverage()`; field list in the plans repo, `reference/storage-contracts.md`).
@@ -26,7 +26,7 @@ Rules for every project: the root `AGENTS.md` one folder up (cloud sessions: `AG
 - Every file action goes through `file_actions.py`, which re-checks the target (stat + identity + full hash) and,
   for remove/delete, a verified keeper first. Never call `os.remove`/`os.rename`/`shutil.move` on user files from
   the GUI. Quick compare must never say "identical"; only verified mode with full coverage can.
-- New texts go in `dc_i18n.py` in all three languages. Tests use generated files only.
+- New texts go in `dc_i18n.py` in EN/SV/FA, then run `python scripts/translate_texts.py` for HI/ZH/AR. Tests use generated files only.
 - **AI**: only through mbm-ai `/v1/generate`, always privacy `private` (local model). It sends counts, sizes and
   folder/file names, never file contents, and only after the user presses "Send to AI". The repo is public:
   never commit a key or a default key. The key comes from `~/.duplicompare/ai.json` or

@@ -8,7 +8,7 @@ A free, cross-platform desktop app (Windows, macOS, Linux) that:
   and quarantine, delete, move or rename one copy at a time, each after a
   fresh check.
 
-The app is in English, Svenska and فارسی (right to left), and shows its
+The app is in English, فارسی, Svenska, हिन्दी, 中文 and العربية (فارسی and العربية right to left), and shows its
 version under Help > About. Landing page with downloads:
 https://duplicompare.mbm-group.se (see [index.html](index.html)).
 
@@ -53,7 +53,7 @@ Tests (generated data only): `pip install pytest && python -m pytest -q tests`.
    left. If anything changed, nothing happens and the reason is shown. Every
    action is logged in `~/.duplicompare/journal.jsonl`.
 3. **AI advice** (optional): turns the last result into a short summary and
-   clean-up plan in English, Svenska or فارسی. It shows exactly what it will
+   clean-up plan in the app's language. It shows exactly what it will
    send (counts, sizes, folder and file names, never contents; "Counts only"
    hides the names too), sends only when you press "Send to AI", and uses
    mbm-ai in `private` mode (local model). The answer is advice only. It is off
@@ -74,7 +74,7 @@ when you move or send a report.
 - `dc_engine.py`: scanning, compare and duplicate search (no Tk).
 - `file_actions.py`: checked quarantine / delete / move / rename / restore and
   the journal.
-- `dc_i18n.py`: all texts in EN/SV/FA (`tests/test_i18n.py` checks keys and
+- `dc_i18n.py`: all texts in EN/SV/FA, HI/ZH/AR in `dc_i18n_ai.py` (`scripts/translate_texts.py`, mbm-ai) (`tests/test_i18n.py` checks keys and
   placeholders).
 - `report_writer.py`: the report folder (`index.html` + `data/` + `.csv` + `report.json`, a machine-readable
   summary: tool, version, scanned folders, coverage (total, checked, errors, not checked, complete) and

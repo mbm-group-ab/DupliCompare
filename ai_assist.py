@@ -33,7 +33,8 @@ TOP = 15
 MAX_PATH_CHARS = 120
 MAX_DIGEST_CHARS = 9000   # the local model has a small context window
 
-LANGUAGES = {"English": "English", "Svenska": "Swedish", "فارسی": "Persian (Farsi)"}
+LANGUAGES = {"English": "English", "فارسی": "Persian (Farsi)", "Svenska": "Swedish", "हिन्दी": "Hindi",
+             "中文": "Simplified Chinese", "العربية": "Arabic"}
 
 
 class AiError(Exception):

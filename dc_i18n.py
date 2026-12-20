@@ -1,8 +1,11 @@
-"""DupliCompare texts in English, Swedish and Farsi. Every language has the same keys
-and the same {placeholders} (tests/test_i18n.py checks this)."""
+"""DupliCompare texts in the 6 app languages: English, Swedish and Farsi here, Hindi, Chinese and Arabic in
+dc_i18n_ai.py (scripts/translate_texts.py, through mbm-ai). Every language has the same keys and the same
+{placeholders} (tests/test_i18n.py checks this)."""
 
-LANGUAGES = {"en": "English", "sv": "Svenska", "fa": "فارسی"}
-RTL = {"fa"}
+from dc_i18n_ai import AI_TEXTS
+
+LANGUAGES = {"en": "English", "fa": "فارسی", "sv": "Svenska", "hi": "हिन्दी", "zh": "中文", "ar": "العربية"}
+RTL = {"fa", "ar"}
 
 EN = {
     # menus and tabs
@@ -384,4 +387,4 @@ FA = {
     "rep_keep_data": "(پوشهٔ data را کنار index.html نگه دارید)",
 }
 
-TEXTS = {"en": EN, "sv": SV, "fa": FA}
+TEXTS = {"en": EN, "sv": SV, "fa": FA, **AI_TEXTS}
